@@ -1,0 +1,11 @@
+-- Welke deelnemers hebben nog geen contactkanaal geregistreerd in het systeem?
+
+SELECT 
+    d.Deelnemercode,
+    d.Deelnemernaam,
+    d.Deelnemertype,
+    COALESCE(MIN(ck.contactwaarde), 'GEEN CONTACTGEGEVENS BEKEND') AS PrimairContactkanaal
+FROM Deelnemer d
+LEFT JOIN Deelnemers_ContactKanalen ck ON d.Deelnemercode = ck.Deelnemercode
+GROUP BY d.Deelnemercode, d.Deelnemernaam, d.Deelnemertype
+ORDER BY d.Deelnemercode;

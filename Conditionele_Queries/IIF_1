@@ -1,0 +1,15 @@
+-- Welke activiteiten zijn volledig volgeboekt?
+
+SELECT 
+    a.Activiteitcode,
+    a.ActiviteitTitel,
+    a.ActiviteitCapaciteit,
+    COUNT(aan.Aanmeldingcode) AS AantalBevestigd,
+    a.ActiviteitCapaciteit - COUNT(aan.Aanmeldingcode) AS VrijePlekken,
+    IIF(COUNT(aan.Aanmeldingcode) >= a.ActiviteitCapaciteit, 'VOLZET', 'Plekken beschikbaar') AS CapaciteitStatus
+FROM Activiteit a
+LEFT JOIN Aanmelding aan 
+    ON a.Activiteitcode = aan.Activiteitcode 
+    AND aan.AanmeldStatus = 'Bevestigd'
+GROUP BY a.Activiteitcode, a.ActiviteitTitel, a.ActiviteitCapaciteit
+ORDER BY a.Activiteitcode;

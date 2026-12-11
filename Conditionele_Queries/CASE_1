@@ -1,0 +1,17 @@
+-- Wat is de huidige deelnamestatus per aanmelding en welke melding hoort daarbij voor de deelnemer?
+
+SELECT 
+    aan.Aanmeldingcode,
+    d.Deelnemernaam,
+    act.ActiviteitTitel,
+    aan.AanmeldStatus,
+    CASE aan.AanmeldStatus
+        WHEN 'Bevestigd' THEN 'Aanmelding bevestigd - Plek is gereserveerd'
+        WHEN 'Wachtlijst' THEN 'Activiteit is vol - Geplaatst op de wachtlijst'
+        WHEN 'Geannuleerd' THEN 'Aanmelding is geannuleerd'
+        ELSE 'Onbekende status'
+    END AS StatusMelding
+FROM Aanmelding aan
+JOIN Deelnemer d ON aan.Deelnemercode = d.Deelnemercode
+JOIN Activiteit act ON aan.Activiteitcode = act.Activiteitcode
+ORDER BY aan.Aanmeldingcode;

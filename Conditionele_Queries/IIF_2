@@ -1,0 +1,13 @@
+-- Welke activiteiten hebben de meeste openstaande betalingen?
+
+SELECT 
+    a.Activiteitcode,
+    a.ActiviteitTitel,
+    COUNT(aan.Aanmeldingcode) AS AantalOpenstaandeBetalingen,
+    IIF(COUNT(aan.Aanmeldingcode) > 0, 'Openstaande betalingen aanwezig', 'Alles betaald of gratis') AS BetaalOverzicht
+FROM Activiteit a
+LEFT JOIN Aanmelding aan 
+    ON a.Activiteitcode = aan.Activiteitcode 
+    AND aan.BetaalStatus = 'Moet betalen'
+GROUP BY a.Activiteitcode, a.ActiviteitTitel
+ORDER BY AantalOpenstaandeBetalingen DESC, a.Activiteitcode;

@@ -1,0 +1,10 @@
+-- Welke activiteiten missen momenteel een beschrijving of een vereiste voorwaarde-activiteit?
+
+SELECT 
+    Activiteitcode,
+    ActiviteitTitel,
+    ActiviteitType,
+    COALESCE(ActiviteitBeschrijving, 'Geen uitgebreide omschrijving beschikbaar') AS Beschrijving,
+    COALESCE(VoorwaardeActiviteit, 'Geen voorkennis / vrij toegankelijk') AS VereisteVooraf
+FROM Activiteit
+ORDER BY Activiteitcode;

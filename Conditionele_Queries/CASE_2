@@ -1,0 +1,15 @@
+-- Wat is de groepsgrootte-categorie per activiteit op basis van de maximale capaciteit?
+
+
+SELECT 
+    Activiteitcode,
+    ActiviteitTitel,
+    ActiviteitType,
+    ActiviteitCapaciteit,
+    CASE 
+        WHEN ActiviteitCapaciteit <= 10 THEN 'Kleine sessie'
+        WHEN ActiviteitCapaciteit <= 20 THEN 'Middelgrote sessie'
+        ELSE 'Grote sessie'
+    END AS Groepsgrootte
+FROM Activiteit
+ORDER BY ActiviteitCapaciteit;
