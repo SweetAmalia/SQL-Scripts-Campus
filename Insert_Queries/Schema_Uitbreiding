@@ -1,0 +1,19 @@
+USE Campus_Eventdesk_RIM;
+GO
+
+IF COL_LENGTH('Aanmelding', 'BetaalStatus') IS NULL
+BEGIN
+    ALTER TABLE Aanmelding
+    ADD BetaalStatus VARCHAR(30) NOT NULL 
+        CONSTRAINT DF_Aanmelding_BetaalStatus DEFAULT 'Moet betalen'
+        CONSTRAINT CHK_Aanmelding_BetaalStatus CHECK (
+            BetaalStatus IN (
+                'Moet betalen', 
+                'Betaald', 
+                'Moet terugbetaald worden', 
+                'Terugbetaald', 
+                'Gratis'
+            )
+        );
+END
+GO
